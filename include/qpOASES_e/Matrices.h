@@ -278,7 +278,8 @@ returnValue DenseMatrix_bilinear(	DenseMatrix* _THIS,
 									const real_t *x,				/**< Input vector to be multiplied (uncompressed). */
 									int xLD,						/**< Leading dimension of input x. */
 									real_t *y,						/**< Output vector of results (compressed). */
-									int yLD							/**< Leading dimension of output y. */
+									int yLD,						/**< Leading dimension of output y. */
+									real_t *Ax						/**< Scratch space of at least icols->length * xN entries. */
 									);
 
 

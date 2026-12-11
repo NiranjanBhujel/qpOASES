@@ -581,13 +581,12 @@ returnValue DenseMatrix_print( DenseMatrix* _THIS )
 
 
 returnValue DenseMatrix_bilinear(	DenseMatrix* _THIS,
-									const Indexlist* const icols, int xN, const real_t *x, int xLD, real_t *y, int yLD
+									const Indexlist* const icols, int xN, const real_t *x, int xLD, real_t *y, int yLD, real_t *Ax
 									)
 {
 	int ii, jj, kk, col;
 	int i,j,k,irA;
 
-	myStatic real_t Ax[NVCMAX*NVMAX];
 	real_t h;
 
 	for (ii = 0; ii < xN; ii++)
