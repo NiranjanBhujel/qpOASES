@@ -538,7 +538,7 @@ returnValue qpOASES_writeIntoFileI(	const int* const integer, int n,
  *	w r i t e I n t o M a t F i l e
  */
 returnValue qpOASES_writeIntoMatFile(	FILE* const matFile,
-										const double* const data, int nRows, int nCols, const char* name
+										const real_t* const data, int nRows, int nCols, const char* name
 										)
 {
 	/*  Note, this code snippet has been inspired from the document
@@ -568,8 +568,11 @@ returnValue qpOASES_writeIntoMatFile(	FILE* const matFile,
 
 	for ( ii=0; ii<nCols; ++ii )
 		for ( jj=0; jj<nRows; ++jj )
-			if ( fwrite( &(data[jj*nCols+ii]), sizeof(double),1, matFile ) < 1 )
+		{
+			double real_data = (double) data[jj*nCols+ii];
+			if ( fwrite( &real_data, sizeof(double),1, matFile ) < 1 )
 				return RET_UNABLE_TO_WRITE_FILE;
+		}
 
 	return SUCCESSFUL_RETURN;
 
